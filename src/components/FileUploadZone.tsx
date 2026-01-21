@@ -9,6 +9,7 @@ interface FileUploadZoneProps {
   className?: string;
   accept?: string;
   compact?: boolean;
+  onFileSelect?: (file: File | null) => void;
 }
 
 const FileUploadZone = ({
@@ -17,6 +18,7 @@ const FileUploadZone = ({
   className,
   accept,
   compact = false,
+  onFileSelect,
 }: FileUploadZoneProps) => {
   const [file, setFile] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -35,7 +37,10 @@ const FileUploadZone = ({
     e.preventDefault();
     setIsDragging(false);
     const droppedFile = e.dataTransfer.files[0];
-    if (droppedFile) setFile(droppedFile);
+    if (droppedFile) {
+      setFile(droppedFile);
+      onFileSelect?.(droppedFile);
+    }
   };
 
   const handleClick = () => {
@@ -44,12 +49,16 @@ const FileUploadZone = ({
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
-    if (selectedFile) setFile(selectedFile);
+    if (selectedFile) {
+      setFile(selectedFile);
+      onFileSelect?.(selectedFile);
+    }
   };
 
   const removeFile = (e: React.MouseEvent) => {
     e.stopPropagation();
     setFile(null);
+    onFileSelect?.(null);
     if (inputRef.current) inputRef.current.value = "";
   };
 
