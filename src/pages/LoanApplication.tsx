@@ -7,7 +7,6 @@ import FormCard from "@/components/FormCard";
 import FormInput from "@/components/FormInput";
 import FormSelect from "@/components/FormSelect";
 import FileUploadZone from "@/components/FileUploadZone";
-import InfoSidebar from "@/components/InfoSidebar";
 import { cn } from "@/lib/utils";
 
 const steps = [
@@ -140,15 +139,10 @@ const LoanApplication = () => {
   );
 
   return (
-    <div className="min-h-screen bg-background flex">
-      {/* Main Content */}
-      <div className="flex-1 max-w-4xl px-4 py-8 md:py-12 lg:px-8">
+    <div className="min-h-screen bg-background">
+      <div className="max-w-5xl mx-auto px-4 py-8 md:py-12">
         {/* Header */}
-        <div className="mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-4">
-            <Shield className="w-3.5 h-3.5 text-primary" />
-            <span className="text-xs font-medium text-primary">Secure Application</span>
-          </div>
+        <div className="text-center mb-8">
           <h1 className="text-2xl md:text-3xl font-bold text-foreground">
             Loan Application
           </h1>
@@ -618,11 +612,6 @@ const LoanApplication = () => {
             </Button>
           )}
         </div>
-      </div>
-
-      {/* Right Sidebar */}
-      <div className="hidden lg:block w-80 xl:w-96 min-h-screen sticky top-0">
-        <InfoSidebar currentStep={currentStep} />
       </div>
     </div>
   );
