@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, AlertCircle, FileText, User, Briefcase, MapPin, Send, CreditCard, IndianRupee, Phone, Mail, Calendar, Building, Home } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, AlertCircle, FileText, User, Briefcase, MapPin, Send, CreditCard, IndianRupee, Phone, Mail, Calendar, Building, Home, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import StepIndicator from "@/components/StepIndicator";
@@ -7,13 +7,15 @@ import FormCard from "@/components/FormCard";
 import FormInput from "@/components/FormInput";
 import FormSelect from "@/components/FormSelect";
 import FileUploadZone from "@/components/FileUploadZone";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { cn } from "@/lib/utils";
 
 const steps = [
-  { id: 1, title: "Review & Edit Personal Details" },
-  { id: 2, title: "Review & Edit Employment and Credit Details" },
-  { id: 3, title: "Select Loan & Upload Documents" },
-  { id: 4, title: "Review & Submit" },
+  { id: 1, title: "Verify Mobile & Fetch Data" },
+  { id: 2, title: "Review & Edit Personal Details" },
+  { id: 3, title: "Review & Edit Employment and Credit Details" },
+  { id: 4, title: "Select Loan & Upload Documents" },
+  { id: 5, title: "Review & Submit" },
 ];
 
 const loanTypes = [
@@ -67,6 +69,11 @@ const mockFetchedData = {
 
 const LoanApplication = () => {
   const [currentStep, setCurrentStep] = useState(1);
+  const [mobileNumber, setMobileNumber] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
+  const [otp, setOtp] = useState("");
+  const [isVerified, setIsVerified] = useState(false);
+  const [authConsent, setAuthConsent] = useState(false);
   
   // Form data state (pre-filled)
   const [formData, setFormData] = useState({
@@ -86,18 +93,30 @@ const LoanApplication = () => {
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
 
   const handleNext = () => {
-    if (currentStep < 4) setCurrentStep(currentStep + 1);
+    if (currentStep < 5) setCurrentStep(currentStep + 1);
   };
 
   const handleBack = () => {
     if (currentStep > 1) setCurrentStep(currentStep - 1);
   };
 
+  const handleSendOTP = () => {
+    if (mobileNumber.length === 10 && authConsent) {
+      setOtpSent(true);
+    }
+  };
+
+  const handleVerifyOTP = () => {
+    if (otp.length === 4) {
+      setIsVerified(true);
+      setTimeout(() => setCurrentStep(2), 800);
+    }
+  };
+
   const handleSubmit = () => {
     console.log("Form submitted:", { formData, documents });
     alert("Application submitted successfully!");
   };
-
   const updateFormData = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
@@ -165,8 +184,101 @@ const LoanApplication = () => {
 
         {/* Form Content */}
         <div className="mt-8 space-y-6">
-          {/* Step 1: Personal Details + Address */}
+          {/* Step 1: Mobile Verification */}
           {currentStep === 1 && (
+            <FormCard
+              title="Mobile Verification"
+              subtitle="Verify your Aadhaar-linked mobile number to auto-fetch your details"
+            >
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 p-4 bg-accent/50 rounded-lg border border-accent">
+                  <Shield className="w-5 h-5 text-primary" />
+                  <p className="text-sm text-accent-foreground">
+                    Your data is secured with bank-grade encryption and will only be used for loan processing.
+                  </p>
+                </div>
+
+                <FormInput
+                  label="Enter Aadhaar-Linked Mobile Number"
+                  placeholder="10-digit mobile number"
+                  value={mobileNumber}
+                  onChange={setMobileNumber}
+                  type="tel"
+                  required
+                  hint="Enter the mobile number linked to your Aadhaar for instant data fetch"
+                />
+
+                {otpSent && !isVerified && (
+                  <div className="space-y-4 animate-in fade-in slide-in-from-top-2 duration-300">
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-foreground">
+                        Enter 4-Digit OTP
+                        <span className="text-destructive ml-1">*</span>
+                      </label>
+                      <p className="text-xs text-muted-foreground mb-3">OTP sent to your mobile number</p>
+                      <InputOTP
+                        maxLength={4}
+                        value={otp}
+                        onChange={setOtp}
+                        className="justify-center"
+                      >
+                        <InputOTPGroup className="gap-3">
+                          <InputOTPSlot 
+                            index={0} 
+                            className="w-14 h-14 text-xl font-semibold rounded-xl border-2 border-input bg-card shadow-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20" 
+                          />
+                          <InputOTPSlot 
+                            index={1} 
+                            className="w-14 h-14 text-xl font-semibold rounded-xl border-2 border-input bg-card shadow-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20" 
+                          />
+                          <InputOTPSlot 
+                            index={2} 
+                            className="w-14 h-14 text-xl font-semibold rounded-xl border-2 border-input bg-card shadow-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20" 
+                          />
+                          <InputOTPSlot 
+                            index={3} 
+                            className="w-14 h-14 text-xl font-semibold rounded-xl border-2 border-input bg-card shadow-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20" 
+                          />
+                        </InputOTPGroup>
+                      </InputOTP>
+                    </div>
+                    <Button
+                      onClick={handleVerifyOTP}
+                      disabled={otp.length !== 4}
+                      className="w-full h-12 bg-primary hover:bg-primary/90 text-primary-foreground"
+                    >
+                      <CheckCircle2 className="w-4 h-4 mr-2" />
+                      Verify OTP
+                    </Button>
+                  </div>
+                )}
+
+                {isVerified && (
+                  <div className="flex items-center gap-3 p-4 bg-success/10 rounded-lg border border-success/30 animate-in fade-in duration-300">
+                    <CheckCircle2 className="w-5 h-5 text-success" />
+                    <p className="text-sm text-success font-medium">
+                      Mobile verified successfully! Fetching your details...
+                    </p>
+                  </div>
+                )}
+
+                <div className="flex items-start space-x-3 pt-2">
+                  <Checkbox 
+                    id="consent" 
+                    checked={authConsent}
+                    onCheckedChange={(checked) => setAuthConsent(checked as boolean)}
+                    className="mt-0.5"
+                  />
+                  <label htmlFor="consent" className="text-sm text-muted-foreground leading-relaxed cursor-pointer">
+                    I authorize this bank to securely fetch my personal, income, and KYC details via my Aadhaar-linked mobile number for instant pre-approval checks.
+                  </label>
+                </div>
+              </div>
+            </FormCard>
+          )}
+
+          {/* Step 2: Personal Details + Address */}
+          {currentStep === 2 && (
             <FormCard
               title="Review & Edit Personal Details"
               subtitle="Your details have been auto-fetched. You may edit any field if needed."
@@ -272,8 +384,8 @@ const LoanApplication = () => {
             </FormCard>
           )}
 
-          {/* Step 2: Employment & Credit Details (no address) */}
-          {currentStep === 2 && (
+          {/* Step 3: Employment & Credit Details (no address) */}
+          {currentStep === 3 && (
             <FormCard
               title="Review & Edit Employment and Credit Details"
               subtitle="Please review and update your employment and credit information"
@@ -373,8 +485,8 @@ const LoanApplication = () => {
             </FormCard>
           )}
 
-          {/* Step 3: Loan & Documents */}
-          {currentStep === 3 && (
+          {/* Step 4: Loan & Documents */}
+          {currentStep === 4 && (
             <FormCard
               title="Loan Requirement & Document Upload"
               subtitle="Select your loan type and upload required documents"
@@ -458,8 +570,8 @@ const LoanApplication = () => {
             </FormCard>
           )}
 
-          {/* Step 4: Review & Submit - Enhanced */}
-          {currentStep === 4 && (
+          {/* Step 5: Review & Submit - Enhanced */}
+          {currentStep === 5 && (
             <div className="space-y-6">
               {/* Header Summary Card */}
               <div className="bg-gradient-to-r from-primary to-primary/80 rounded-2xl p-6 text-primary-foreground shadow-xl shadow-primary/25">
@@ -579,7 +691,27 @@ const LoanApplication = () => {
             Back
           </Button>
           
-          {currentStep < 4 && (
+          {currentStep === 1 && !otpSent && (
+            <Button
+              onClick={handleSendOTP}
+              disabled={mobileNumber.length !== 10 || !authConsent}
+              className="h-12 px-8 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/25"
+            >
+              <Phone className="w-4 h-4 mr-2" />
+              Send OTP
+            </Button>
+          )}
+
+          {currentStep === 1 && otpSent && !isVerified && (
+            <Button
+              disabled
+              className="h-12 px-8 bg-muted text-muted-foreground"
+            >
+              Verify OTP Above
+            </Button>
+          )}
+
+          {currentStep > 1 && currentStep < 5 && (
             <Button
               onClick={handleNext}
               className="h-12 px-8 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/25"
@@ -589,7 +721,7 @@ const LoanApplication = () => {
             </Button>
           )}
 
-          {currentStep === 4 && (
+          {currentStep === 5 && (
             <Button
               onClick={handleSubmit}
               disabled={!termsAccepted || !privacyAccepted}
