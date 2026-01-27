@@ -3,15 +3,6 @@ import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 import { useState, useRef } from "react";
 
-interface FileUploadZoneProps {
-  label: string;
-  required?: boolean;
-  className?: string;
-  accept?: string;
-  compact?: boolean;
-  onFileSelect?: (file: File | null) => void;
-}
-
 const FileUploadZone = ({
   label,
   required,
@@ -19,12 +10,12 @@ const FileUploadZone = ({
   accept,
   compact = false,
   onFileSelect,
-}: FileUploadZoneProps) => {
-  const [file, setFile] = useState<File | null>(null);
+}) => {
+  const [file, setFile] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef(null);
 
-  const handleDragOver = (e: React.DragEvent) => {
+  const handleDragOver = (e) => {
     e.preventDefault();
     setIsDragging(true);
   };
@@ -33,7 +24,7 @@ const FileUploadZone = ({
     setIsDragging(false);
   };
 
-  const handleDrop = (e: React.DragEvent) => {
+  const handleDrop = (e) => {
     e.preventDefault();
     setIsDragging(false);
     const droppedFile = e.dataTransfer.files[0];
@@ -47,7 +38,7 @@ const FileUploadZone = ({
     inputRef.current?.click();
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = (e) => {
     const selectedFile = e.target.files?.[0];
     if (selectedFile) {
       setFile(selectedFile);
@@ -55,7 +46,7 @@ const FileUploadZone = ({
     }
   };
 
-  const removeFile = (e: React.MouseEvent) => {
+  const removeFile = (e) => {
     e.stopPropagation();
     setFile(null);
     onFileSelect?.(null);
@@ -75,7 +66,7 @@ const FileUploadZone = ({
         onDrop={handleDrop}
         className={cn(
           "relative border-2 border-dashed rounded-lg cursor-pointer transition-all duration-200",
-          compact ? "p-4" : "p-6",
+          compact && "p-4",
           isDragging && "border-primary bg-accent",
           file ? "border-success bg-success/5" : "border-border hover:border-primary/50 hover:bg-accent/50"
         )}

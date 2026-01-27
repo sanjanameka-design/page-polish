@@ -3,18 +3,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Lock } from "lucide-react";
 
-interface FormInputProps {
-  label: string;
-  placeholder?: string;
-  value?: string;
-  onChange?: (value: string) => void;
-  required?: boolean;
-  type?: string;
-  className?: string;
-  disabled?: boolean;
-  hint?: string;
-}
-
 const FormInput = ({
   label,
   placeholder,
@@ -25,7 +13,7 @@ const FormInput = ({
   className,
   disabled,
   hint,
-}: FormInputProps) => {
+}) => {
   return (
     <div className={cn("space-y-2", className)}>
       <Label className="text-sm font-medium text-foreground flex items-center gap-2">

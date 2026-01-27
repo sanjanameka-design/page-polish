@@ -75,11 +75,11 @@ const LoanApplication = () => {
 
   // Uploaded documents state
   const [documents, setDocuments] = useState({
-    itr: null as File | null,
-    photo: null as File | null,
-    payslip1: null as File | null,
-    payslip2: null as File | null,
-    payslip3: null as File | null,
+    itr: null,
+    photo: null,
+    payslip1: null,
+    payslip2: null,
+    payslip3: null,
   });
 
   const [termsAccepted, setTermsAccepted] = useState(false);
@@ -98,12 +98,12 @@ const LoanApplication = () => {
     console.log("Form submitted:", { formData, documents });
     alert("Application submitted successfully!");
   };
-  const updateFormData = (field: string, value: string) => {
+  const updateFormData = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
   // Enhanced Summary Section Component
-  const SummarySection = ({ title, icon: Icon, children }: { title: string; icon: React.ElementType; children: React.ReactNode }) => (
+  const SummarySection = ({ title, icon: Icon, children }) => (
     <div className="bg-card rounded-xl border border-border/50 overflow-hidden shadow-sm">
       <div className="bg-gradient-to-r from-primary/10 to-accent/30 px-5 py-3 border-b border-border/50">
         <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
@@ -117,7 +117,7 @@ const LoanApplication = () => {
     </div>
   );
 
-  const SummaryRow = ({ label, value, icon: Icon, highlighted }: { label: string; value: string; icon?: React.ElementType; highlighted?: boolean }) => (
+  const SummaryRow = ({ label, value, icon: Icon, highlighted }) => (
     <div className="flex justify-between items-center py-2.5 border-b border-border/30 last:border-0">
       <span className="text-muted-foreground text-sm flex items-center gap-2">
         {Icon && <Icon className="w-4 h-4 text-primary/60" />}
@@ -127,7 +127,7 @@ const LoanApplication = () => {
     </div>
   );
 
-  const DocumentStatus = ({ label, file, icon: Icon }: { label: string; file: File | null; icon?: React.ElementType }) => (
+  const DocumentStatus = ({ label, file, icon: Icon }) => (
     <div className="flex justify-between items-center py-2.5 border-b border-border/30 last:border-0">
       <span className="text-muted-foreground text-sm flex items-center gap-2">
         {Icon && <Icon className="w-4 h-4 text-primary/60" />}
@@ -544,7 +544,7 @@ const LoanApplication = () => {
                       id="terms" 
                       className="mt-0.5 border-primary data-[state=checked]:bg-primary" 
                       checked={termsAccepted}
-                      onCheckedChange={(checked) => setTermsAccepted(checked as boolean)}
+                      onCheckedChange={(checked) => setTermsAccepted(checked)}
                     />
                     <label htmlFor="terms" className="text-sm text-muted-foreground leading-relaxed cursor-pointer">
                       I hereby declare that all the information provided is true and accurate to the best of my knowledge. I authorize the bank to verify my details and make credit enquiries as necessary.
@@ -555,7 +555,7 @@ const LoanApplication = () => {
                       id="privacy" 
                       className="mt-0.5 border-primary data-[state=checked]:bg-primary" 
                       checked={privacyAccepted}
-                      onCheckedChange={(checked) => setPrivacyAccepted(checked as boolean)}
+                      onCheckedChange={(checked) => setPrivacyAccepted(checked)}
                     />
                     <label htmlFor="privacy" className="text-sm text-muted-foreground leading-relaxed cursor-pointer">
                       I have read and agree to the <span className="text-primary underline cursor-pointer font-medium">Terms of Service</span> and <span className="text-primary underline cursor-pointer font-medium">Privacy Policy</span>.

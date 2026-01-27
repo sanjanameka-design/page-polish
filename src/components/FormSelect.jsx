@@ -8,21 +8,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-interface Option {
-  value: string;
-  label: string;
-}
-
-interface FormSelectProps {
-  label: string;
-  placeholder?: string;
-  value?: string;
-  onChange?: (value: string) => void;
-  options: Option[];
-  required?: boolean;
-  className?: string;
-}
-
 const FormSelect = ({
   label,
   placeholder,
@@ -31,7 +16,7 @@ const FormSelect = ({
   options,
   required,
   className,
-}: FormSelectProps) => {
+}) => {
   return (
     <div className={cn("space-y-2", className)}>
       <Label className="text-sm font-medium text-foreground">

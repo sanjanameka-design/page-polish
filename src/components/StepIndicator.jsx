@@ -1,17 +1,7 @@
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface Step {
-  id: number;
-  title: string;
-}
-
-interface StepIndicatorProps {
-  steps: Step[];
-  currentStep: number;
-}
-
-const StepIndicator = ({ steps, currentStep }: StepIndicatorProps) => {
+const StepIndicator = ({ steps, currentStep }) => {
   return (
     <div className="w-full py-6">
       <div className="flex items-center justify-between">

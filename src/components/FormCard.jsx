@@ -1,13 +1,6 @@
 import { cn } from "@/lib/utils";
 
-interface FormCardProps {
-  title?: string;
-  subtitle?: string;
-  children: React.ReactNode;
-  className?: string;
-}
-
-const FormCard = ({ title, subtitle, children, className }: FormCardProps) => {
+const FormCard = ({ title, subtitle, children, className }) => {
   return (
     <div className={cn(
       "bg-card rounded-xl border border-border shadow-card p-6 md:p-8",
